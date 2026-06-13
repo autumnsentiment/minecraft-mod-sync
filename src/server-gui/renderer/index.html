@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minecraft Mod Sync Server</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <h1>Minecraft Mod Sync Server</h1>
+          <p id="statusText">等待启动</p>
+        </div>
+        <div class="status-pill" id="serverState">Stopped</div>
+      </section>
+
+      <section class="controls" aria-label="服务端配置">
+        <label class="path-picker">
+          <span>服务端 mods 路径</span>
+          <div class="path-row">
+            <input id="modsDir" readonly placeholder="选择服务器 mods 目录">
+            <button id="selectDirBtn" class="icon-button" title="选择目录" type="button">...</button>
+          </div>
+        </label>
+        <label>
+          <span>监听地址</span>
+          <input id="listenHost" placeholder="留空 = IPv4 + IPv6 双栈" autocomplete="off">
+        </label>
+        <label>
+          <span>监听端口</span>
+          <input id="listenPort" type="number" min="1" max="65535" placeholder="24454">
+        </label>
+        <div class="button-row">
+          <button id="startBtn" class="primary" type="button">启动</button>
+          <button id="stopBtn" class="ghost" type="button" disabled>停止</button>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="服务端摘要">
+        <div>
+          <span>Mod 数量</span>
+          <strong id="modCount">0</strong>
+        </div>
+        <div>
+          <span>监听端口</span>
+          <strong id="portState">24454</strong>
+        </div>
+        <div>
+          <span>Token</span>
+          <strong id="tokenState">未设置</strong>
+        </div>
+        <div>
+          <span>连接状态</span>
+          <strong id="runtimeState">未运行</strong>
+        </div>
+        <div>
+          <span>上传接收</span>
+          <strong id="uploadState">无</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel">
+          <div class="panel-header">
+            <h2>配置</h2>
+            <div class="panel-actions">
+              <button id="saveBtn" class="secondary" type="button">保存</button>
+              <button id="scanBtn" class="ghost" type="button">扫描</button>
+            </div>
+          </div>
+          <div class="config-body">
+            <label>
+              <span>共享 Token</span>
+              <div class="path-row">
+                <input id="sharedToken" type="password" autocomplete="off" placeholder="玩家连接时输入">
+                <button id="tokenBtn" class="icon-button" title="生成 Token" type="button">+</button>
+              </div>
+            </label>
+            <label>
+              <span>CurseForge API Key</span>
+              <input id="curseForgeApiKey" type="password" autocomplete="off" placeholder="可选，用于 CF 标识">
+            </label>
+            <label>
+              <span>STUN/TURN</span>
+              <textarea id="iceServers" spellcheck="false"></textarea>
+            </label>
+            <div class="config-path" id="configPath"></div>
+          </div>
+        </aside>
+
+        <section class="panel transfer-panel">
+          <div class="panel-header">
+            <h2>运行日志</h2>
+            <button id="clearLogBtn" class="ghost" type="button">清空</button>
+          </div>
+          <div id="serverLog" class="log"></div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>

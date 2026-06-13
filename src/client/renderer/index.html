@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minecraft Mod Sync</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <h1>Minecraft Mod Sync</h1>
+          <p id="statusText">等待连接</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="serverSyncModeBtn" class="secondary" type="button">服务端同步客户端 mod</button>
+          <button id="clientSyncModeBtn" class="ghost hidden" type="button">返回客户端下载</button>
+          <div class="status-pill" id="connectionState">Idle</div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="连接与校验">
+        <label>
+          <span>服务器地址</span>
+          <input id="serverAddress" placeholder="example.com 或 example.com:24454" autocomplete="off">
+        </label>
+        <label>
+          <span>共享 Token</span>
+          <input id="token" type="password" placeholder="服务端 sharedToken" autocomplete="off">
+        </label>
+        <label>
+          <span>CurseForge API Key</span>
+          <input id="curseForgeApiKey" type="password" placeholder="可选，用于 CF 标识" autocomplete="off">
+        </label>
+        <label class="path-picker">
+          <span>本地 mods 路径</span>
+          <div class="path-row">
+            <input id="modsDir" placeholder="选择或输入本地 Minecraft mods 目录" autocomplete="off">
+            <button id="selectDirBtn" class="icon-button" title="选择目录" type="button">...</button>
+          </div>
+        </label>
+        <button id="checkBtn" class="primary" type="button">校验</button>
+      </section>
+
+      <section id="serverSyncPanel" class="mode-panel hidden" aria-label="服务端同步客户端 mod">
+        <div class="mode-panel-main">
+          <h2>服务端同步客户端 mod</h2>
+          <div class="mode-panel-grid">
+            <div>
+              <span>上传来源</span>
+              <strong>本地 mods</strong>
+            </div>
+            <div>
+              <span>写入目标</span>
+              <strong>服务端 mods</strong>
+            </div>
+            <div>
+              <span>传输方式</span>
+              <strong>信令上传</strong>
+            </div>
+          </div>
+        </div>
+        <button id="serverSyncCheckBtn" class="primary" type="button">校验上传项</button>
+      </section>
+
+      <section class="sync-options" aria-label="同步选项">
+        <label class="transfer-mode-field">
+          <span>服务器传输</span>
+          <select id="transferMode">
+            <option value="p2p">P2P/WebRTC</option>
+            <option value="scp">SCP/SSH</option>
+          </select>
+        </label>
+        <label class="sync-source-field">
+          <span>下载来源</span>
+          <select id="syncSource">
+            <option value="auto">自动：Modrinth/CurseForge 优先，失败走服务器传输</option>
+            <option value="server">仅服务器传输</option>
+            <option value="frp">仅 FRP/端口映射中继</option>
+            <option value="modrinth">仅 Modrinth</option>
+            <option value="curseforge">仅 CurseForge</option>
+          </select>
+        </label>
+        <div class="sync-direction-wrap">
+          <button id="syncDirectionBtn" class="ghost direction-btn" type="button" title="切换同步方向">
+            <span class="direction-icon">↓</span>
+            <span class="direction-label">客户端 ← 服务器</span>
+          </button>
+        </div>
+        <div class="button-row">
+          <button id="selectAllBtn" class="ghost" type="button" disabled>全选</button>
+          <button id="selectNoneBtn" class="ghost" type="button" disabled>全不选</button>
+        </div>
+      </section>
+
+      <section id="frpPanel" class="frp-panel" aria-label="FRP 通信设置">
+        <label>
+          <span>FRP 通信地址</span>
+          <input id="frpAddress" placeholder="留空使用服务器地址；填 frps_host:remote_port，例如 frp.example.com:30000">
+        </label>
+      </section>
+
+      <section id="scpPanel" class="scp-panel hidden" aria-label="SCP SSH 设置">
+        <div class="scp-panel-header">
+          <h2>SCP/SSH 设置</h2>
+          <button id="testScpBtn" class="ghost" type="button">测试连接</button>
+        </div>
+        <div class="scp-grid">
+          <label>
+            <span>SSH Host</span>
+            <input id="scpHost" placeholder="默认使用服务器地址">
+          </label>
+          <label>
+            <span>SSH Port</span>
+            <input id="scpPort" type="number" min="1" max="65535" value="22">
+          </label>
+          <label>
+            <span>Username</span>
+            <input id="scpUsername" autocomplete="username">
+          </label>
+          <label>
+            <span>Auth Method</span>
+            <select id="scpAuthMethod">
+              <option value="password">密码</option>
+              <option value="privateKey">私钥</option>
+            </select>
+          </label>
+          <label class="scp-password-field">
+            <span>Password</span>
+            <input id="scpPassword" type="password" autocomplete="current-password">
+          </label>
+          <label class="scp-private-key-field hidden">
+            <span>Private Key Path</span>
+            <input id="scpPrivateKeyPath" placeholder="例如 C:/Users/me/.ssh/id_rsa">
+          </label>
+          <label class="scp-private-key-field hidden">
+            <span>Passphrase</span>
+            <input id="scpPassphrase" type="password">
+          </label>
+          <label class="scp-remote-dir-field">
+            <span>Remote Mods Dir</span>
+            <input id="scpRemoteModsDir" placeholder="/home/minecraft/server/mods 或 D:/server/mods">
+          </label>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="校验摘要">
+        <div>
+          <span>服务端</span>
+          <strong id="serverCount">0</strong>
+        </div>
+        <div>
+          <span>本地</span>
+          <strong id="localCount">0</strong>
+        </div>
+        <div>
+          <span>需同步</span>
+          <strong id="downloadCount">0</strong>
+        </div>
+        <div>
+          <span>传输</span>
+          <strong id="transferState">未开始</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel">
+          <div class="panel-header">
+            <h2>校验结果</h2>
+            <button id="syncBtn" class="secondary" type="button" disabled>同步已选</button>
+          </div>
+          <div id="resultsList" class="results-list empty">暂无结果</div>
+        </aside>
+
+        <section class="panel transfer-panel">
+          <div class="panel-header">
+            <h2>传输进度</h2>
+            <div class="panel-actions">
+              <button id="cancelTransferBtn" class="danger ghost" type="button" disabled>中断</button>
+              <button id="retryBtn" class="ghost" type="button" disabled>重试</button>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar">
+              <div id="progressFill"></div>
+            </div>
+            <span id="progressText">0%</span>
+          </div>
+          <div id="transferLog" class="log"></div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>

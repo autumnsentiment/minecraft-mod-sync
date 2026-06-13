@@ -1,0 +1,54 @@
+{
+  "appId": "com.minecraftmodsync.server",
+  "productName": "Minecraft Mod Sync Server",
+  "directories": {
+    "output": "dist/server-gui"
+  },
+  "extraMetadata": {
+    "main": "src/server-gui/main.js"
+  },
+  "files": [
+    "src/server-gui/**/*",
+    "src/server/**/*",
+    "src/shared/**/*",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "LICENSE",
+      "to": "LICENSE"
+    },
+    {
+      "from": "THIRD_PARTY_NOTICES.md",
+      "to": "THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "from": "config/server.example.json",
+      "to": "config/server.example.json"
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "artifactName": "${productName}-${version}-${arch}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true
+  }
+}

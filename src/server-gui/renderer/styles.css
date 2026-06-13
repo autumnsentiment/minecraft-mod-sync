@@ -1,0 +1,287 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(245, 247, 251, 0.9)),
+    #f5f7fb;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.shell {
+  width: min(1160px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+#statusText {
+  margin-top: 6px;
+  color: #667085;
+}
+
+.status-pill {
+  min-width: 112px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #edf2f7;
+  color: #475467;
+  text-align: center;
+  font-weight: 700;
+}
+
+.status-pill.running {
+  background: #dcfae6;
+  color: #087443;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1.6fr 0.8fr 0.6fr auto;
+  gap: 12px;
+  align-items: end;
+  padding: 16px;
+  border: 1px solid #d6deea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+}
+
+label span {
+  font-size: 13px;
+  color: #475467;
+  font-weight: 650;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #c6d0df;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #172033;
+  outline: none;
+}
+
+input {
+  height: 40px;
+  padding: 0 11px;
+}
+
+textarea {
+  min-height: 164px;
+  resize: vertical;
+  padding: 10px 11px;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #2e90fa;
+  box-shadow: 0 0 0 3px rgba(46, 144, 250, 0.16);
+}
+
+.path-row {
+  display: grid;
+  grid-template-columns: 1fr 42px;
+  gap: 8px;
+}
+
+.button-row,
+.panel-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.primary,
+.secondary,
+.ghost,
+.icon-button {
+  height: 40px;
+  border-radius: 6px;
+  font-weight: 750;
+}
+
+.primary {
+  min-width: 86px;
+  background: #16703c;
+  color: #ffffff;
+}
+
+.secondary {
+  background: #1d4ed8;
+  color: #ffffff;
+  padding: 0 14px;
+}
+
+.ghost,
+.icon-button {
+  border: 1px solid #c6d0df;
+  background: #ffffff;
+  color: #344054;
+  padding: 0 14px;
+}
+
+.icon-button {
+  padding: 0;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.summary-grid div {
+  border: 1px solid #d6deea;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 13px 14px;
+}
+
+.summary-grid span {
+  display: block;
+  color: #667085;
+  font-size: 13px;
+}
+
+.summary-grid strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 22px;
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 1fr);
+  gap: 14px;
+}
+
+.panel {
+  min-height: 420px;
+  border: 1px solid #d6deea;
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-bottom: 1px solid #e4e9f2;
+}
+
+.config-body {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+}
+
+.config-path {
+  min-height: 20px;
+  color: #667085;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.transfer-panel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.log {
+  margin: 14px;
+  padding: 12px;
+  overflow: auto;
+  border-radius: 6px;
+  background: #101828;
+  color: #d0d5dd;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.log div {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.log .error {
+  color: #fda29b;
+}
+
+.log .info {
+  color: #d0d5dd;
+}
+
+@media (max-width: 980px) {
+  .controls,
+  .workspace,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

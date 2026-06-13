@@ -1,0 +1,10 @@
+node_modules/
+build/
+dist/
+out/
+coverage/
+.mod-sync-backup/
+config/server.local.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

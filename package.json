@@ -1,0 +1,96 @@
+{
+  "name": "minecraft-mod-sync",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "productName": "Minecraft Mod Sync",
+  "description": "Minecraft server/client mod validation and WebRTC transfer tool.",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "src/client/main.js",
+  "bin": {
+    "minecraft-mod-sync-server": "src/server/index.js"
+  },
+  "scripts": {
+    "start": "electron .",
+    "server": "node src/server/index.js",
+    "server:tray": "electron src/server/tray-main.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "bundle:server": "node scripts/bundle-server.mjs",
+    "build:client:win:setup": "electron-builder --win nsis --x64 --config.win.artifactName=\"${productName}-${version}-${arch}-setup.${ext}\"",
+    "build:client:win:portable": "electron-builder --win portable --x64 --config.win.artifactName=\"${productName}-${version}-${arch}-portable.${ext}\"",
+    "build:client:win": "npm run build:client:win:setup && npm run build:client:win:portable",
+    "start:server-gui": "electron src/server-gui/main.js",
+    "build:server-gui:win:setup": "electron-builder --config electron-builder.server-gui.json --win nsis --x64 --config.win.artifactName=\"${productName}-${version}-${arch}-setup.${ext}\"",
+    "build:server-gui:win:portable": "electron-builder --config electron-builder.server-gui.json --win portable --x64 --config.win.artifactName=\"${productName}-${version}-${arch}-portable.${ext}\"",
+    "build:server-gui:win": "npm run build:server-gui:win:setup && npm run build:server-gui:win:portable",
+    "promote:server-gui:win": "node scripts/promote-server-gui.mjs",
+    "build:server:win": "npm run bundle:server && pkg build/server/server.cjs --sea --targets node22-win-x64 --out-path dist/server-sea-win && node scripts/copy-sea-artifact.mjs win",
+    "build:server:linux": "npm run bundle:server && pkg build/server/server.cjs --sea --targets node22-linux-x64 --out-path dist/server-sea-linux && node scripts/copy-sea-artifact.mjs linux",
+    "build:server": "npm run build:server:win && npm run build:server:linux",
+    "build:all": "npm run build:client:win && npm run build:server-gui:win && npm run promote:server-gui:win && npm run build:server"
+  },
+  "dependencies": {
+    "ssh2-sftp-client": "^12.1.1",
+    "werift": "^0.22.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.20.0",
+    "electron": "^34.0.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "build": {
+    "appId": "com.minecraftmodsync.client",
+    "productName": "Minecraft Mod Sync",
+    "directories": {
+      "output": "dist/client"
+    },
+    "files": [
+      "src/client/**/*",
+      "src/shared/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "from": "config/server.example.json",
+        "to": "config/server.example.json"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
