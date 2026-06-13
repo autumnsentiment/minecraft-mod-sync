@@ -1,11 +1,11 @@
 {
   "name": "minecraft-mod-sync",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "productName": "Minecraft Mod Sync",
   "description": "Minecraft server/client mod validation and WebRTC transfer tool.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "main": "src/client/main.js",
   "bin": {
     "minecraft-mod-sync-server": "src/server/index.js"

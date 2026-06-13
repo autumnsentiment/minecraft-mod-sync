@@ -2,13 +2,9 @@
 
 Minecraft 私服 mod 校验与 WebRTC P2P 传输工具。客户端由玩家发起校验请求；服务端伴生程序扫描服务器 `mods` 目录并提供清单；客户端确认后，通过 WebRTC DataChannel 拉取缺失或冲突的 mod。
 
-## 许可证与商用限制
+## 许可证
 
-本项目采用 PolyForm Noncommercial License 1.0.0 形式的非商业使用许可，源码可查看、修改和非商业分发，但禁止未经授权的商业使用。
-
-禁止事项包括但不限于：销售本软件、将本软件打包进付费产品、基于本软件提供收费托管服务，或在主要营利用途中使用本软件。
-
-第三方依赖仍遵循各自许可证，见 `THIRD_PARTY_NOTICES.md`。
+本项目采用 MIT License。第三方依赖仍遵循各自许可证，见 `THIRD_PARTY_NOTICES.md`。
 
 ## 功能
 
@@ -45,8 +41,8 @@ npm run build:client:win
 
 产物目录：`dist/client/`
 
-- `Minecraft Mod Sync-0.1.0-x64-nsis.exe`
-- `Minecraft Mod Sync-0.1.0-x64-portable.exe`
+- `Minecraft Mod Sync-0.1.1-x64-setup.exe`
+- `Minecraft Mod Sync-0.1.1-x64-portable.exe`
 - 打包资源会附带 `LICENSE` 和 `THIRD_PARTY_NOTICES.md`。
 
 Windows 服务端 GUI：
@@ -57,8 +53,8 @@ npm run build:server-gui:win
 
 产物目录：`dist/server-gui/`
 
-- `Minecraft Mod Sync Server-0.1.0-x64-setup.exe`
-- `Minecraft Mod Sync Server-0.1.0-x64-portable.exe`
+- `Minecraft Mod Sync Server-0.1.1-x64-setup.exe`
+- `Minecraft Mod Sync Server-0.1.1-x64-portable.exe`
 
 Linux/Windows 命令行服务端：
 
@@ -93,7 +89,7 @@ npm run build:all
 
 Windows GUI：
 
-运行 `minecraft-mod-sync-server-win-x64.exe`，或者运行 `Minecraft Mod Sync Server-0.1.0-x64-setup.exe` 安装版，在界面里选择服务端 `mods` 目录、设置 Token，然后点击启动。
+运行 `minecraft-mod-sync-server-win-x64.exe`，或者运行 `Minecraft Mod Sync Server-0.1.1-x64-setup.exe` 安装版，在界面里选择服务端 `mods` 目录、设置 Token，然后点击启动。
 
 Windows CLI：
 

@@ -1,7 +1,6 @@
 # Third-Party Notices
 
-Minecraft Mod Sync itself is licensed for noncommercial use only. See
-`LICENSE`.
+Minecraft Mod Sync itself is licensed under the MIT License. See `LICENSE`.
 
 This project also depends on third-party packages. Those packages are
 not relicensed by this project and remain available under their own
@@ -22,5 +21,5 @@ Development and packaging dependencies:
 - esbuild: MIT License
 - @yao-pkg/pkg: MIT License
 
-When redistributing packaged builds, keep this notice and the upstream
-license files included with bundled dependencies where applicable.
+When redistributing packaged builds, keep this notice and the upstream license
+files included with bundled dependencies where applicable.

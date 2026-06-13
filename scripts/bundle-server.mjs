@@ -54,7 +54,7 @@ await writeFile(
     "Minecraft Mod Sync Server",
     "",
     "License:",
-    "   Noncommercial use only. See LICENSE.",
+    "   MIT License. See LICENSE.",
     "   Third-party dependencies remain under their own licenses; see THIRD_PARTY_NOTICES.md.",
     "",
     "Linux headless quick start:",

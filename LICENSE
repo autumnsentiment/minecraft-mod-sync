@@ -1,21 +1,21 @@
-PolyForm Noncommercial License 1.0.0
+MIT License
 
 Copyright (c) 2026 Minecraft Mod Sync contributors
 
-This software is licensed for noncommercial use only under the
-PolyForm Noncommercial License 1.0.0.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-You may use, copy, modify, and distribute this software for
-noncommercial purposes, subject to the full license text:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-https://polyformproject.org/licenses/noncommercial/1.0.0/
-
-Commercial use is not permitted without separate written permission
-from the copyright holder.
-
-For clarity, "commercial use" includes selling the software, selling
-services primarily based on the software, bundling it in paid products,
-or using it in a revenue-generating managed service.
-
-Third-party dependencies remain under their own licenses. See
-THIRD_PARTY_NOTICES.md for dependency license information.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
